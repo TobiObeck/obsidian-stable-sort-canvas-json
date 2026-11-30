@@ -3,7 +3,7 @@
 	"name": "Stable Sort Canvas JSON",
 	"version": "1.0.0",
 	"minAppVersion": "1.0.0",
-	"description": "Sorts canvas JSON files in a stable and predictable manner, so that git diffs stay minimal and file conflicts have a smaller diff.",
+	"description": "Sorts canvas JSON files in a stable and predictable manner, so that git diffs stay minimal and file conflicts have a smaller diff. Deterministically sorts .canvas nodes/edges by id and object keys on every save, in Obsidian's native byte format, for clean sync diffs.",
 	"author": "Tobi Obeck",
 	"authorUrl": "https://tobiobeck.com",
 	"fundingUrl": "https://obsidian.md/pricing",

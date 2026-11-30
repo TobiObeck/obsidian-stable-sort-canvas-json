@@ -1,11 +1,11 @@
 {
-	"id": "sample-plugin",
-	"name": "Sample Plugin",
+	"id": "stable-sort-canvas-json",
+	"name": "Stable Sort Canvas JSON",
 	"version": "1.0.0",
 	"minAppVersion": "1.0.0",
-	"description": "Demonstrates some of the capabilities of the Obsidian API.",
-	"author": "Obsidian",
-	"authorUrl": "https://obsidian.md",
+	"description": "Sorts canvas JSON files in a stable and predictable manner, so that git diffs stay minimal and file conflicts have a smaller diff.",
+	"author": "Tobi Obeck",
+	"authorUrl": "https://tobiobeck.com",
 	"fundingUrl": "https://obsidian.md/pricing",
 	"isDesktopOnly": false
 }

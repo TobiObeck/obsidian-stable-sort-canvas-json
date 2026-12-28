@@ -1,12 +1,14 @@
 {
-	"name": "obsidian-sample-plugin",
+	"name": "stable-sort-canvas-json",
 	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"description": "Deterministically sort Obsidian canvas JSON for smaller diffs.",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
 		"dev": "node esbuild.config.mjs",
 		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"build:cli": "esbuild src/cli/cli.ts --bundle --platform=node --format=esm --outfile=dist/cli.mjs",
+		"test": "npm run build && npm run build:cli && esbuild src/core/sortCanvas.ts --bundle --platform=node --format=esm --outfile=dist/generated/sortCanvas.mjs && node --test \"tests/*.test.mjs\"",
 		"version": "node version-bump.mjs && git add manifest.json versions.json",
 		"lint": "eslint ."
 	},

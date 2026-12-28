@@ -1,5 +1,11 @@
 # Plan: Stable Sort Canvas JSON
 
+Implementation note: the installed folder is `stable-sort-canvas-json`, matching
+the existing manifest and community plugin IDs. Those IDs are retained. The
+current Node runtime is 22, so tests use JavaScript with the existing esbuild
+tool instead of relying on Node 24 type stripping. Milestone 1 intentionally
+does not preserve the stacking order of overlapping nodes.
+
 Goal: a deterministic canvas serializer so a tiny canvas change produces a tiny git diff and easier merge conflicts. Shipped as a shared core, a standalone Node CLI, and an Obsidian plugin.
 
 ## Findings from the existing material
@@ -11,7 +17,7 @@ Goal: a deterministic canvas serializer so a tiny canvas change produces a tiny 
   - Both get ported to TypeScript and the `.js` originals removed once the ports are verified against them.
 - `E:\git_backup\sort_canvas.mjs` is the original CLI. It processes a file or folder and writes `output_<name>`. It uses plain alphabetical keys and `JSON.stringify(…, 2)`, so the core's serializer replaces it.
 - The repo scaffold is the Obsidian sample plugin (esbuild, `tsc`, eslint with `eslint-plugin-obsidianmd`, `src/main.ts` and `src/settings.ts` still sample code, `package.json` still named `obsidian-sample-plugin`). Node is v24.3.0.
-- Mismatch: the folder is `obsidian-stable-sort-canvas-json`, but `manifest.json` and `.obsidian/community-plugins.json` use id `stable-sort-canvas-json`. Obsidian loads a plugin from `plugins/<id>/`, so it won't load from this folder name.
+- The installed folder, `manifest.json`, and `.obsidian/community-plugins.json` all use `stable-sort-canvas-json`.
 
 ## Target layout
 
@@ -37,14 +43,14 @@ Boundary rule: `core/` imports nothing platform-specific. `cli/` and `plugin/` i
 
 ## Decisions (answered)
 
-- Folder name stays `obsidian-stable-sort-canvas-json`. The manifest id and `.obsidian/community-plugins.json` are changed to match it.
+- Keep the existing folder and plugin ID `stable-sort-canvas-json`.
 - Node order in Milestone 1: plain sort by id (z-order is not preserved). Overlap-aware ordering is Milestone 2.
 - Plugin hook: `modify` event + `vault.process`.
 - Tests: `node:test` (no new dependency).
 - CLI: file/folder argument, `output_` prefix output as before. No extra flags.
 - Edges sorted by id; key priority `id,type,x,y,width,height,color`, rest alphabetical.
 - Id comparison: plain code-unit comparison (`a < b`), not `localeCompare`/`Intl.Collator`. It is defined by the JS spec, so every runtime (Electron, Node, mobile WebViews) produces the same order, and it is about 4× faster (8 ms vs 32 ms for 20,000 ids). For Obsidian's hex ids the order is identical to the old `localeCompare("en")` result.
-- Manifest id `obsidian-stable-sort-canvas-json` (matches the folder/repo name), display name `Stable Sort Canvas JSON` (no "Obsidian"). Notices and command names don't repeat the plugin name.
+- Manifest id `stable-sort-canvas-json` (matches the installed folder), display name `Stable Sort Canvas JSON` (no "Obsidian"). Notices and command names don't repeat the plugin name.
 
 ## Milestone 1 — Core + CLI + plugin (plain id sort)
 
@@ -52,7 +58,7 @@ Steps 0–2 below. Known interim trade-off: nodes are sorted purely by id, so th
 
 ### Step 0: cleanup
 
-Delete `src/compare_canvas.js`. Remove the sample code (`SampleModal`, ribbon icon, settings tab, sample `settings.ts`). Make `package.json` (name, description) and `manifest.json` consistent. Set the manifest id to `obsidian-stable-sort-canvas-json` and update `community-plugins.json`.
+Delete `src/compare_canvas.js`. Remove the sample code (`SampleModal`, ribbon icon, settings tab, sample `settings.ts`). Make `package.json` (name, description) and `manifest.json` consistent. Retain the matching manifest and community-plugin IDs.
 
 ### Step 1: TypeScript core
 - Port `sort.js` to `src/core/*.ts` in strict mode. Replace JSDoc `any` with a `JsonValue` type. Don't assume a closed set of canvas properties: unknown keys and unknown top-level keys are preserved and sorted, so unknown properties are never dropped.
